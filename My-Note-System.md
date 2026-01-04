@@ -50,15 +50,23 @@ Use Pandoc Markdown! Will have better mediawiki integration for sure (like nesti
 ### VSCode Default File Type
 Go to *Preferences* > *User Settings (JSON)*, add this:
 ```
-"files.defaultLanguage": "html"
+"files.defaultLanguage": "markdown"
 ```
 
 ### Pandoc Markdown to MediaWiki
-Remember to `*` your lists, not `-`
+Powershell below converts your `-` lists to `*` (otherwise formatting didn't work). I find `-` easier to type for lists and I don't want to change, so just change it in memory before passing to Pandoc with the below!
 
 Then run this command (from the right folder):
 ```powershell
-pandoc --wrap=preserve -f markdown-smart "your markdown file here" -t mediawiki --ascii
+# Looping over lines: https://stackoverflow.com/questions/37419924/powershell-replace-some-lines
+# Then copilot helped with regex (replace first "-" after whitespace with "*"
+# Your .md file goes here
+Get-Content .\wiki.md |
+ForEach-Object -Process {
+    $line = $_
+    $line -replace '(^\s*)-', '$1*'
+}
+pandoc --wrap=preserve -f markdown-smart -t mediawiki --ascii
 ```
 
 References:
@@ -98,6 +106,8 @@ Added a couple of my own:
 - ([guide here](https://medium.com/vs-code-keybindings/keyboardizing-the-search-view-ac6026acea5b)): Made `enter` the hotkey to focus on search results (when in search results pane): `search.action.focusSearchList`. Otherwise you have to hit tab **13 times**
 - Made `CTRL + SHIFT + U` put focus on search results pane. Helpful for hopping through lots of results. Vim j/k hotkeys let you navigate within the results
 
+**Caution**: Huh I don't use the below very much.
+
 Put this in your keyboard settings JSON (look in command palette):
 ```json
 [  {
@@ -111,6 +121,10 @@ Put this in your keyboard settings JSON (look in command palette):
   }
 ]
 ```
+
+And I tried to get folders to collapse after selecting... Because when hopping between folders with lots of files it gets overwhelming! But no dice (except maybe an extension I don't feel like downloading):
+- <https://stackoverflow.com/questions/69685261/how-to-keep-all-folders-collapsed-when-opening-vs-code>
+- <https://github.com/microsoft/vscode/issues/45362>
 
 ## Marksman
 [MARKSMAN LSP](https://github.com/artempyanykh/marksman-vscode)
