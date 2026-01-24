@@ -54,18 +54,10 @@ Go to *Preferences* > *User Settings (JSON)*, add this:
 ```
 
 ### Pandoc Markdown to MediaWiki
-Powershell below converts your `-` lists to `*` (otherwise formatting didn't work). I find `-` easier to type for lists and I don't want to change, so just change it in memory before passing to Pandoc with the below!
+To make your lists convert correctly, **put a new line** before the start of the list (either ordered or unordered lists). Thinking about a linter for this? (Maybe ask Marksman to do it...). Jon M cited the new line is a [CommonMark](https://commonmark.org/) thing
 
 Then run this command (from the right folder):
 ```powershell
-# Looping over lines: https://stackoverflow.com/questions/37419924/powershell-replace-some-lines
-# Then copilot helped with regex (replace first "-" after whitespace with "*"
-# Your .md file goes here
-Get-Content .\wiki.md |
-ForEach-Object -Process {
-    $line = $_
-    $line -replace '(^\s*)-', '$1*'
-}
 pandoc --wrap=preserve -f markdown-smart -t mediawiki --ascii
 ```
 
