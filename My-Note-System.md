@@ -60,6 +60,7 @@ Then run this command (from the right folder):
 ```powershell
 pandoc --wrap=preserve -f markdown-smart -t mediawiki --ascii
 ```
+And I am [asking around](https://github.com/jgm/pandoc/discussions/11419) for a way to document mediawiki formatting right in markdown
 
 References:
 - [Wrap Preserve](https://stackoverflow.com/questions/63350182/pandoc-not-generating-new-lines-in-markdown-with-latex)
