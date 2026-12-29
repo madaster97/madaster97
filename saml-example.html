@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SAML Launcher</title>
+</head>
+<body>
+  <form id="inputForm">
+    <p><label for="json">JSON with "url" and "SAMLResponse":</label></p>
+    <p><textarea id="json" rows="20" cols="100" spellcheck="false" autocomplete="off" required
+      placeholder='{"url": "https://example.com/default.aspx", "SAMLResponse": "..."}'></textarea></p>
+    <p><button type="submit">Launch SAML</button></p>
+    <p id="error" role="alert"></p>
+  </form>
+
+  <script>
+    document.getElementById("inputForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var error = document.getElementById("error");
+      error.textContent = "";
+
+      try {
+        var data = JSON.parse(document.getElementById("json").value);
+        if (!data || typeof data.url !== "string" || typeof data.SAMLResponse !== "string"
+            || !data.url || !data.SAMLResponse) {
+          throw new Error('"url" and "SAMLResponse" must both be non-empty strings.');
+        }
+
+        var url = new URL(data.url.trim());
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
+          throw new Error('"url" must start with http:// or https://');
+        }
+
+        var samlForm = document.createElement("form");
+        samlForm.id = "samlForm";
+        samlForm.action = url.href;
+        samlForm.method = "post";
+        samlForm.target = "_blank";
+
+        var input = document.createElement("input");
+        input.type = "hidden";
+        input.name = "SAMLResponse";
+        input.value = data.SAMLResponse;
+
+        samlForm.appendChild(input);
+        document.body.appendChild(samlForm);
+        samlForm.submit();
+        samlForm.remove();
+      } catch (e) {
+        error.textContent = "Error: " + e.message;
+      }
+    });
+  </script>
+</body>
+</html>
